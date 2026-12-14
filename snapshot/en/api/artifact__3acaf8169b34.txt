@@ -1,0 +1,155 @@
+<!-- proposal-workspace:artifact:v1 -->
+# Text-Anchored Audio-Visual Species Identification for Reliable Offline Biodiversity Monitoring in Neotropical Ecosystems
+
+## Research idea
+
+Biodiversity-monitoring models in Neotropical ecosystems analyze audio and images separately, lose accuracy under high field variability (anthropogenic noise and overlapping calls in audio; vegetation occlusion, mimicry and extreme illumination in images), degrade when a modality is missing, do not indicate which spectral band or image region determined the prediction, and are too heavy to run offline on mid- or low-end mobile phones. We propose aligning audio and image in a common latent space anchored on textual species descriptions, so that text acts as a shared semantic axis that makes it possible to recognize rare species, or species without training examples, by comparison with their description. The model is trained with modality dropout and with acoustic-noise augmentations and visual perturbations so that identification remains accurate with audio only, with image only and under adverse conditions, and it is coupled with cross-attention relevance maps that attribute each prediction to time-frequency regions of the spectrogram and to image patches. Finally, the model is distilled and quantized into a lightweight student that runs offline on a mobile phone, preserving both accuracy and the fidelity of its explanations.
+
+## Central problem
+
+Unreliable offline species identification from field audio and images in Neotropical biodiversity monitoring on mid- and low-end phones: accuracy drops under field conditions and predictions cannot be traced to the evidence behind them.
+
+The problem is scoped to the models deployed in Neotropical field monitoring. Multimodal species embeddings already exist outside that setting (TaxaBind, arXiv:2411.00683; SSW60, arXiv:2207.10664), while the Neotropical models in the state-of-the-art pool are unimodal: anuran calls (AnuraSet, arXiv:2307.06860) and camera-trap images (TropiCam-AI, doi:10.1111/2041-210x.70213). Spectrogram-level explanations exist for unimodal bird-sound classifiers (AudioProtoPNet, arXiv:2404.10420; arXiv:2509.08717); the problem concerns attribution across audio and image together, and whether it survives compression.
+
+## Direct causes
+
+### DC1. Isolated modalities
+
+Audio and image models deployed in Neotropical monitoring are trained and run in isolation, so a missing or degraded modality cannot be compensated by the other.
+
+### DC2. Unrepresented field variability
+
+Training data and augmentation under-represent field variability: anthropogenic noise, overlapping calls, vegetation occlusion, mimicry and extreme illumination.
+
+### DC3. Unfaithful compression
+
+Accurate multimodal models exceed phone memory and latency budgets, and their compressed students are evaluated on accuracy alone, never on whether their explanations stay faithful.
+
+## Effects
+
+### EF1. Missed rare and degraded-signal species
+
+Rare and degraded-signal species are misidentified or missed in field surveys. Caused by DC1 and DC2.
+
+### EF2. Unaudited offline identification
+
+Field teams without connectivity fall back to manual identification or to unaudited model outputs. Caused by DC3.
+
+## Pillars
+
+### C1. Text-anchored latent space
+
+Audio and image encoders are aligned to a shared latent space anchored on textual species descriptions. Text is the anchor because it is the only modality available for every described species, including those with no recordings or images, which enables zero-shot recognition of rare species by comparison with their description. This differs from TaxaBind, which uses ground-level images of species as the binding modality. Addresses DC1 and EF1.
+
+### C2. Robustness through training
+
+Modality dropout, acoustic-noise augmentation and visual perturbations keep identification accurate with audio only, with image only and under adverse field conditions. Addresses DC1 and DC2.
+
+### C3. Cross-attention relevance
+
+Cross-attention relevance maps attribute each prediction to time-frequency regions of the spectrogram and to image patches, making predictions traceable to their evidence. Addresses the traceability half of the central problem.
+
+### C4. Faithful mobile student
+
+The full model is distilled and quantized into a lightweight student that runs offline on a mobile phone, evaluated on both accuracy and explanation fidelity against the full model. Addresses DC3 and EF2.
+
+## Hypotheses
+
+### H1a. Zero-shot advantage of the text anchor
+
+On species withheld from training, text-anchored alignment yields higher zero-shot identification accuracy than image-anchored alignment. Tests pillar C1.
+
+### H1b. Accuracy with both modalities
+
+With both modalities available, the text-anchored model matches or exceeds unimodal and late-fusion baselines in species-identification accuracy. Tests pillar C1.
+
+### H2. Smaller degradation under missing or degraded modalities
+
+When one modality is missing or degraded, the model's accuracy drop is smaller than that of existing multimodal biodiversity models under the same conditions. Tests pillar C2.
+
+### H3. Faithfulness of cross-attention relevance
+
+Cross-attention relevance maps are more faithful than unimodal post-hoc attributions: removing the most relevant spectrogram time-frequency regions and image patches lowers prediction confidence more. Tests pillar C3.
+
+### H4. Faithful mobile student within declared margins
+
+The distilled and quantized student stays within accuracy-loss, explanation-fidelity-loss, latency and memory margins declared in the experimental protocol for a mid- or low-end phone. Tests pillar C4.
+
+## Mathematics
+
+### M1. Normalized embeddings
+
+Let $x_a$ be a spectrogram, $x_v$ an image and $d_k$ the textual description of species $k$. The audio, image and text encoders $f_a$, $f_v$ and $f_t$ map them to the unit sphere of $\mathbb{R}^{D}$:
+
+$$
+z_a = \frac{f_a(x_a)}{\lVert f_a(x_a) \rVert}, \quad z_v = \frac{f_v(x_v)}{\lVert f_v(x_v) \rVert}, \quad z_t^{k} = \frac{f_t(d_k)}{\lVert f_t(d_k) \rVert} \tag{1}
+$$
+
+### M2. Text-anchored alignment
+
+For a batch of $B$ samples with species labels $y_i \in \mathcal{K}_{\mathrm{train}}$ and a temperature $\tau > 0$, each representation $m \in \{a, v, f\}$ is aligned to the text embeddings only:
+
+$$
+\mathcal{L}_m = -\frac{1}{B} \sum_{i=1}^{B} \log \frac{\exp\left(\langle z_m^{i}, z_t^{y_i} \rangle / \tau\right)}{\sum_{k \in \mathcal{K}_{\mathrm{train}}} \exp\left(\langle z_m^{i}, z_t^{k} \rangle / \tau\right)} \tag{2}
+$$
+
+No term aligns audio directly with image: text is the only binding axis, unlike image-anchored binding (TaxaBind, arXiv:2411.00683). Assumption: every species in $\mathcal{K}_{\mathrm{train}}$ and in the evaluation set has a textual description $d_k$.
+
+### M3. Fusion under modality dropout
+
+Let $H_a$ and $H_v$ be the token sequences of the audio and image encoders, and let $e_a^{\varnothing}$ and $e_v^{\varnothing}$ be learned null-token sequences. A modality mask $(m_a, m_v)$ is drawn from a distribution $\pi$ over $\{(1,1), (1,0), (0,1)\}$, and an absent modality is replaced by its null tokens:
+
+$$
+\tilde{H}_a = m_a H_a + (1 - m_a)\, e_a^{\varnothing}, \quad \tilde{H}_v = m_v H_v + (1 - m_v)\, e_v^{\varnothing}, \quad z_f = \frac{g(\tilde{H}_a, \tilde{H}_v)}{\lVert g(\tilde{H}_a, \tilde{H}_v) \rVert} \tag{3}
+$$
+
+Here $g$ is a cross-attention fusion transformer. At test time the mask is set by the modalities actually recorded.
+
+### M4. Zero-shot prediction
+
+$$
+\hat{y} = \arg\max_{k \in \mathcal{K}} \langle z_f, z_t^{k} \rangle, \quad \mathcal{K} \supseteq \mathcal{K}_{\mathrm{train}} \tag{4}
+$$
+
+A species outside $\mathcal{K}_{\mathrm{train}}$ needs only its description $d_k$, which is what H1a tests.
+
+### M5. Training objective under field perturbations
+
+Let $\mathcal{T}$ be a distribution of transformations: acoustic-noise augmentation of $x_a$ and visual perturbations of $x_v$ such as occlusion and illumination changes, specified in the experimental protocol. The full model minimizes
+
+$$
+\mathcal{L} = \mathbb{E}_{T \sim \mathcal{T},\, (m_a, m_v) \sim \pi} \left[ m_a \mathcal{L}_a + m_v \mathcal{L}_v + \mathcal{L}_f \right] \tag{5}
+$$
+
+Each unimodal term counts only when its modality is present, so a null token is never aligned to text.
+
+### M6. Cross-attention relevance
+
+The explained score is $s_{\hat{y}} = \langle z_f, z_t^{\hat{y}} \rangle$, since the model has no classification head. Following Chefer et al. (arXiv:2103.15679, their Eq. 5 and Eq. 10), for each attention map $A$ with gradient $\nabla A$ of $s_{\hat{y}}$, the head-averaged positive relevance is
+
+$$
+\bar{A} = \mathbb{E}_h\left[ (\nabla A \odot A)^{+} \right] \tag{6}
+$$
+
+and at each co-attention layer the audio-to-image relevance is updated as
+
+$$
+R^{av} \leftarrow R^{av} + \left(\bar{R}^{aa}\right)^{\top} \bar{A}\, \bar{R}^{vv} \tag{7}
+$$
+
+where $\bar{R}^{aa}$ and $\bar{R}^{vv}$ are the normalized self-attention relevances, and $R^{va}$ is updated symmetrically. Audio tokens index spectrogram time-frequency regions and image tokens index image patches, so the final relevances attribute each prediction to both.
+
+### M7. Attention-matching distillation
+
+Let $T$ be the full model and $S$ the student. With $p^{\tau'}$ the softmax of $\langle z_f, z_t^{k} \rangle / \tau'$ over $k \in \mathcal{K}_{\mathrm{train}}$, $\mathcal{M}$ a set of matched cross-attention layers and $\beta \geq 0$, the student minimizes
+
+$$
+\mathcal{L}_S = \mathrm{KL}\left(p_T^{\tau'} \,\Vert\, p_S^{\tau'}\right) + \beta \sum_{\ell \in \mathcal{M}} \left\lVert \mathbb{E}_h\left[A_T^{(\ell)}\right] - \mathbb{E}_h\left[A_S^{(\ell)}\right] \right\rVert_F^{2} \tag{8}
+$$
+
+Assumption: the matched layers in $\mathcal{M}$ share the same token grid. The student is then quantized to INT8. Its explanation fidelity is measured, not trained, with the relevances of (Ec. 6) and (Ec. 7) and the perturbation test of H3, against the margins declared in the experimental protocol.
+
+## Companion graph
+
+The proposal inside the SOTA constellation: `research-concept-text-anchored-audio-visual-species-identification-for-reliab-r03.graph.html`.
+

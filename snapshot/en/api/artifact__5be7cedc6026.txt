@@ -1,0 +1,80 @@
+<!-- proposal-workspace:artifact:v1 -->
+# Text-Anchored Audio-Visual Species Identification for Reliable Offline Biodiversity Monitoring in Neotropical Ecosystems
+
+## Research idea
+
+Biodiversity-monitoring models in Neotropical ecosystems analyze audio and images separately, lose accuracy under high field variability (anthropogenic noise and overlapping calls in audio; vegetation occlusion, mimicry and extreme illumination in images), degrade when a modality is missing, do not indicate which spectral band or image region determined the prediction, and are too heavy to run offline on mid- or low-end mobile phones. We propose aligning audio and image in a common latent space anchored on textual species descriptions, so that text acts as a shared semantic axis that makes it possible to recognize rare species, or species without training examples, by comparison with their description. The model is trained with modality dropout and with acoustic-noise augmentations and visual perturbations so that identification remains accurate with audio only, with image only and under adverse conditions, and it is coupled with cross-attention relevance maps that attribute each prediction to time-frequency regions of the spectrogram and to image patches. Finally, the model is distilled and quantized into a lightweight student that runs offline on a mobile phone, preserving both accuracy and the fidelity of its explanations.
+
+## Central problem
+
+Unreliable offline species identification from field audio and images in Neotropical biodiversity monitoring on mid- and low-end phones: accuracy drops under field conditions and predictions cannot be traced to the evidence behind them.
+
+The problem is scoped to the models deployed in Neotropical field monitoring. Multimodal species embeddings already exist outside that setting (TaxaBind, arXiv:2411.00683; SSW60, arXiv:2207.10664), while the Neotropical models in the state-of-the-art pool are unimodal: anuran calls (AnuraSet, arXiv:2307.06860) and camera-trap images (TropiCam-AI, doi:10.1111/2041-210x.70213). Spectrogram-level explanations exist for unimodal bird-sound classifiers (AudioProtoPNet, arXiv:2404.10420; arXiv:2509.08717); the problem concerns attribution across audio and image together, and whether it survives compression.
+
+## Direct causes
+
+### DC1. Isolated modalities
+
+Audio and image models deployed in Neotropical monitoring are trained and run in isolation, so a missing or degraded modality cannot be compensated by the other.
+
+### DC2. Unrepresented field variability
+
+Training data and augmentation under-represent field variability: anthropogenic noise, overlapping calls, vegetation occlusion, mimicry and extreme illumination.
+
+### DC3. Unfaithful compression
+
+Accurate multimodal models exceed phone memory and latency budgets, and their compressed students are evaluated on accuracy alone, never on whether their explanations stay faithful.
+
+## Effects
+
+### EF1. Missed rare and degraded-signal species
+
+Rare and degraded-signal species are misidentified or missed in field surveys. Caused by DC1 and DC2.
+
+### EF2. Unaudited offline identification
+
+Field teams without connectivity fall back to manual identification or to unaudited model outputs. Caused by DC3.
+
+## Pillars
+
+### C1. Text-anchored latent space
+
+Audio and image encoders are aligned to a shared latent space anchored on textual species descriptions. Text is the anchor because it is the only modality available for every described species, including those with no recordings or images, which enables zero-shot recognition of rare species by comparison with their description. This differs from TaxaBind, which uses ground-level images of species as the binding modality. Addresses DC1 and EF1.
+
+### C2. Robustness through training
+
+Modality dropout, acoustic-noise augmentation and visual perturbations keep identification accurate with audio only, with image only and under adverse field conditions. Addresses DC1 and DC2.
+
+### C3. Cross-attention relevance
+
+Cross-attention relevance maps attribute each prediction to time-frequency regions of the spectrogram and to image patches, making predictions traceable to their evidence. Addresses the traceability half of the central problem.
+
+### C4. Faithful mobile student
+
+The full model is distilled and quantized into a lightweight student that runs offline on a mobile phone, evaluated on both accuracy and explanation fidelity against the full model. Addresses DC3 and EF2.
+
+## Hypotheses
+
+### H1a. Zero-shot advantage of the text anchor
+
+On species withheld from training, text-anchored alignment yields higher zero-shot identification accuracy than image-anchored alignment. Tests pillar C1.
+
+### H1b. Accuracy with both modalities
+
+With both modalities available, the text-anchored model matches or exceeds unimodal and late-fusion baselines in species-identification accuracy. Tests pillar C1.
+
+### H2. Smaller degradation under missing or degraded modalities
+
+When one modality is missing or degraded, the model's accuracy drop is smaller than that of existing multimodal biodiversity models under the same conditions. Tests pillar C2.
+
+### H3. Faithfulness of cross-attention relevance
+
+Cross-attention relevance maps are more faithful than unimodal post-hoc attributions: removing the most relevant spectrogram time-frequency regions and image patches lowers prediction confidence more. Tests pillar C3.
+
+### H4. Faithful mobile student within declared margins
+
+The distilled and quantized student stays within accuracy-loss, explanation-fidelity-loss, latency and memory margins declared in the experimental protocol for a mid- or low-end phone. Tests pillar C4.
+
+## Mathematics
+
+To be deliberated after the hypotheses.
