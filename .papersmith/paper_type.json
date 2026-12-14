@@ -1,0 +1,150 @@
+{
+ "scores": [
+  {
+   "type": "applied-ai",
+   "status": "available",
+   "line": "experimental",
+   "score": 100,
+   "raw": 3.0,
+   "matched": [
+    "propos",
+    "model"
+   ],
+   "pool_matched": [
+    "machine learning",
+    "deep learning",
+    "architecture",
+    "transformer",
+    "outperform",
+    "classifier",
+    "algorithm",
+    "baseline",
+    "network",
+    "propos",
+    "neural",
+    "model"
+   ],
+   "variant": null
+  },
+  {
+   "type": "review",
+   "status": "available",
+   "line": "review",
+   "score": 17,
+   "raw": 0.5,
+   "matched": [],
+   "pool_matched": [
+    "state of the art",
+    "review"
+   ],
+   "variant": null
+  },
+  {
+   "type": "observational-measurement",
+   "status": "available",
+   "line": "observational-measurement",
+   "score": 100,
+   "raw": 3.0,
+   "matched": [
+    "prediction",
+    "accuracy"
+   ],
+   "pool_matched": [
+    "prediction",
+    "weighting",
+    "accuracy",
+    "diagnos",
+    "survey",
+    "policy"
+   ],
+   "variant": "diagnostic-validation"
+  },
+  {
+   "type": "experiment-intervention",
+   "status": "available",
+   "line": "experiment-intervention",
+   "score": 0,
+   "raw": 0.0,
+   "matched": [],
+   "pool_matched": [],
+   "variant": null
+  },
+  {
+   "type": "qualitative-participatory",
+   "status": "available",
+   "line": "qualitative-participatory",
+   "score": 17,
+   "raw": 0.5,
+   "matched": [],
+   "pool_matched": [
+    "qualitative",
+    "scenario"
+   ],
+   "variant": null
+  },
+  {
+   "type": "hardware",
+   "status": "available",
+   "line": "hardware",
+   "score": 25,
+   "raw": 0.75,
+   "matched": [],
+   "pool_matched": [
+    "prototype",
+    "sensor",
+    "device"
+   ],
+   "variant": null
+  },
+  {
+   "type": "lab-simulation",
+   "status": "available",
+   "line": "lab-simulation",
+   "score": 0,
+   "raw": 0.0,
+   "matched": [],
+   "pool_matched": [],
+   "variant": null
+  },
+  {
+   "type": "data-resource",
+   "status": "available",
+   "line": "data-resource",
+   "score": 33,
+   "raw": 1.0,
+   "matched": [],
+   "pool_matched": [
+    "recordings",
+    "annotation",
+    "repository",
+    "challenge",
+    "benchmark",
+    "database",
+    "dataset"
+   ],
+   "variant": null
+  },
+  {
+   "type": "restructured-draft",
+   "status": "available",
+   "line": "restructure",
+   "score": 0,
+   "raw": 0.0,
+   "matched": [],
+   "pool_matched": [],
+   "variant": null
+  }
+ ],
+ "suggested": null,
+ "confidence": "low",
+ "idea_sha256": "bb286e4af768e33ee45a7c711bded82ac85692192b527d6ad93c5722902fc22e",
+ "pool_sha256": "dd04d3db6083f11102f5852d41e31af31d760e8544ab7099f51e3e0249ebb1c5",
+ "computed_at": "2026-12-14T05:42:27Z",
+ "agreed": "applied-ai",
+ "agreed_variant": null,
+ "agreed_by": "operator",
+ "agreed_at": "2026-12-14T05:45:34Z",
+ "agreed_idea_sha256": "bb286e4af768e33ee45a7c711bded82ac85692192b527d6ad93c5722902fc22e",
+ "agreed_rationale": "The contribution is a text-anchored audio-image method with modality-dropout robustness, cross-attention relevance maps and a distilled mobile student, evaluated against unimodal, late-fusion and multimodal biodiversity baselines.",
+ "agreed_stale": false
+}

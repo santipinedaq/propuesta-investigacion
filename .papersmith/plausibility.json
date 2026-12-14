@@ -1,0 +1,14 @@
+{
+ "idea": "Biodiversity-monitoring models in Neotropical ecosystems analyze audio and images separately, lose accuracy under high field variability (anthropogenic noise and overlapping calls in audio; vegetation occlusion, mimicry and extreme illumination in images), degrade when a modality is missing, do not indicate which spectral band or image region determined the prediction, and are too heavy to run offline on mid- or low-end mobile phones. We propose aligning audio and image in a common latent space anchored on textual species descriptions, so that text acts as a shared semantic axis that makes it possible to recognize rare species, or species without training examples, by comparison with their description. The model is trained with modality dropout and with acoustic-noise augmentations and visual perturbations so that identification remains accurate with audio only, with image only and under adverse conditions, and it is coupled with cross-attention relevance maps that attribute each prediction to time-frequency regions of the spectrogram and to image patches. Finally, the model is distilled and quantized into a lightweight student that runs offline on a mobile phone, preserving both accuracy and the fidelity of its explanations. We expect to match or exceed unimodal and late-fusion models with both modalities, to degrade less than existing multimodal biodiversity models when a modality is missing or degraded, and the mobile student to lose little accuracy and little explanation fidelity relative to the full model, with latency and memory consumption suitable for a mobile phone.",
+ "idea_sha256": "bb286e4af768e33ee45a7c711bded82ac85692192b527d6ad93c5722902fc22e",
+ "accepted_by": "operator",
+ "accepted_at": "2026-12-14T05:42:27Z",
+ "pool_sha256": "dd04d3db6083f11102f5852d41e31af31d760e8544ab7099f51e3e0249ebb1c5",
+ "top5": [
+  "2411.00683",
+  "2607.16980",
+  "2410.03010",
+  "2103.15679",
+  "10.1016/j.ecoinf.2021.101236"
+ ]
+}

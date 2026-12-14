@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "ideas": {
+    "problem:central": [
+      {
+        "id": "10.3389/fcosc.2026.1837914",
+        "why": "Mini-review stating that image and audio wildlife models degrade outside well-represented conditions, the accuracy-drop half of the problem.",
+        "quote": "Although accurate under well-represented conditions, their performance often degrades when applied to new locations, species communities, or recording environments"
+      },
+      {
+        "id": "10.1016/j.ecoinf.2025.103081",
+        "why": "States that conventional bird-sound deep learning models are black boxes, the traceability half of the problem.",
+        "quote": "traditional deep learning models are black boxes that provide no insight into their underlying computations"
+      },
+      {
+        "id": "10.1111/2041-210x.70414",
+        "why": "Review of 82 edge-AI biodiversity studies stating that deploying efficient and reliable on-device systems is complex, the offline-device side of the problem.",
+        "quote": "the adoption of edge AI systems in ecological research remains fragmented because deploying efficient and reliable systems is complex"
+      },
+      {
+        "id": "10.1111/2041-210x.70213",
+        "why": "States that accurate assessment of vertebrates in tropical forests is a monitoring bottleneck, situating the problem in Neotropical monitoring.",
+        "quote": "Rapid, accurate assessment of arboreal vertebrates in tropical forests remains a bottleneck"
+      }
+    ],
+    "cause:DC1": [
+      {
+        "id": "2207.10664",
+        "why": "Notes audio fine-grained categorization is underexplored next to images and finds audiovisual fusion beats image-only or audio-only models; motivates the cost of isolation, does not survey deployed Neotropical systems.",
+        "quote": "Our findings show that performance of audiovisual fusion methods is better than using exclusively image or audio based methods for the task of video classification"
+      },
+      {
+        "id": "10.1109/TPAMI.2024.3476487",
+        "why": "Shows that existing multimodal networks deteriorate significantly when a modality is absent at test time, so compensating a missing modality is not automatic.",
+        "quote": "we observe that the performance of several existing multimodal networks significantly deteriorates if one or multiple modalities are absent at test time"
+      },
+      {
+        "id": "2410.03010",
+        "why": "States that real-world performance degrades substantially when input modalities are missing; generic multimodal evidence, not biodiversity-specific.",
+        "quote": "In real-world scenarios, performance can degrade substantially if some input modalities are missing"
+      }
+    ],
+    "cause:DC2": [
+      {
+        "id": "10.3389/fcosc.2026.1837914",
+        "why": "Reports degradation in new recording environments and names generalization and data imbalance as persistent challenges of wildlife image and audio models.",
+        "quote": "highlighting persistent challenges in model generalization"
+      },
+      {
+        "id": "10.1016/j.ecoinf.2024.102815",
+        "why": "Builds camera-trap datasets of challenging images and reports that on-site continual learning beats off-site MegaDetector, implying standard training data miss field conditions.",
+        "quote": "comprising over 17 k images, many of them notably challenging even for humans"
+      },
+      {
+        "id": "10.1111/2041-210x.70213",
+        "why": "Attributes taxonomic coverage of a Neotropical camera-trap classifier to carefully tuned data augmentation, supporting the role of training data and augmentation.",
+        "quote": "Thanks to the carefully tuned data augmentation from iNaturalist, our model covers all 24 genera of New World monkeys"
+      }
+    ],
+    "cause:DC3": [
+      {
+        "id": "2311.17049",
+        "why": "States that large image-text transformer encoders carry memory and latency overhead that hinders mobile deployment.",
+        "quote": "these models utilize large transformer-based encoders with significant memory and latency overhead which pose challenges for deployment on mobile devices"
+      },
+      {
+        "id": "10.3389/fcosc.2026.1837914",
+        "why": "States that lightweight edge deployments for wildlife monitoring face computation, memory and energy constraints.",
+        "quote": "enable real-time inference in remote environments, but introduce constraints related to computation, memory, and energy consumption"
+      },
+      {
+        "id": "10.1145/3583558",
+        "why": "Finds one in three XAI papers evaluate explanations only anecdotally; supports weak explanation evaluation in general, not specifically for compressed students.",
+        "quote": "We find that one in three papers evaluate exclusively with anecdotal evidence"
+      }
+    ],
+    "pillar:C1": [
+      {
+        "id": "2311.18803",
+        "why": "Image-text foundation model for organisms that exploits structured biological knowledge (text) alongside images; supports anchoring on biological text, image modality only.",
+        "quote": "together with the availability of rich structured biological knowledge"
+      },
+      {
+        "id": "2311.17049",
+        "why": "States that contrastive image-text pretraining gives strong zero-shot performance and robustness, the property the text anchor relies on.",
+        "quote": "Contrastive pretraining of image-text foundation models, such as CLIP, demonstrated excellent zero-shot performance and improved robustness on a wide range of downstream tasks"
+      }
+    ],
+    "pillar:C2": [
+      {
+        "id": "2410.03010",
+        "why": "Trains a single model robust to any missing modality by randomly masking modalities during training, the modality-dropout component of the pillar.",
+        "quote": "We achieve this by randomly masking a subset of modalities during training and learning to project available input modalities to estimate the tokens for the masked modalities"
+      },
+      {
+        "id": "2303.03369",
+        "why": "Proposes modality-missing-aware prompts for multimodal transformers handling missing modality in training or testing.",
+        "quote": "our modality-missing-aware prompts can be plugged into multimodal transformers to handle general missing-modality cases"
+      },
+      {
+        "id": "10.1109/TPAMI.2024.3476487",
+        "why": "Compensates missing modalities by modulating intermediate features of pretrained multimodal networks; an alternative route to the same robustness goal.",
+        "quote": "we exploit modulation of intermediate features to compensate for the missing modalities"
+      }
+    ],
+    "pillar:C3": [
+      {
+        "id": "10.1016/j.jfranklin.2023.11.038",
+        "why": "Applies relevance propagation to spectrogram-based audio networks to identify relevant input features; supports spectrogram relevance maps, not cross-attention.",
+        "quote": "We use the popular XAI technique Layer-wise Relevance Propagation (LRP) to identify relevant features for two neural network architectures that process either waveform or spectrogram representations of the data"
+      },
+      {
+        "id": "10.1016/j.ecoinf.2025.103081",
+        "why": "Interpretable bird-sound classifier explaining decisions via spectrogram prototypes; supports the need for traceable bioacoustic predictions, uses prototypes rather than cross-attention.",
+        "quote": "During inference, recordings are classified by comparing them to learned prototypes in the embedding space, providing explanations for the model"
+      },
+      {
+        "id": "10.1145/3583558",
+        "why": "Surveys quantitative methods for evaluating explanations, supporting that relevance maps should be evaluated objectively.",
+        "quote": "presenting an extensive overview of quantitative XAI evaluation methods"
+      }
+    ],
+    "pillar:C4": [
+      {
+        "id": "2311.17049",
+        "why": "Efficient image-text models optimized for mobile latency and accuracy, supporting the distilled phone student; does not evaluate explanation fidelity.",
+        "quote": "MobileCLIP -- a new family of efficient image-text models optimized for runtime performance"
+      },
+      {
+        "id": "10.1111/2041-210x.70414",
+        "why": "Reviews on-device AI model optimisation for biodiversity monitoring hardware, the deployment setting of the student; does not evaluate explanation fidelity.",
+        "quote": "We synthesise hardware platforms, AI model optimisation and wireless communication"
+      },
+      {
+        "id": "10.1145/3583558",
+        "why": "Proposes quantitative explanation evaluation, supporting evaluating the student on explanation fidelity alongside accuracy.",
+        "quote": "presenting an extensive overview of quantitative XAI evaluation methods"
+      }
+    ],
+    "hypothesis:H1a": [
+      {
+        "id": "2311.18803",
+        "why": "Reports strong generalizability of an image-text biology model with a tree-of-life representation; motivates text anchoring, does not compare text versus image anchors on withheld species.",
+        "quote": "Intrinsic evaluation reveals that BioCLIP has learned a hierarchical representation conforming to the tree of life, shedding light on its strong generalizability"
+      },
+      {
+        "id": "2311.17049",
+        "why": "Reports zero-shot classification with image-text models; motivates text-based zero-shot prediction, does not test the text-versus-image anchor comparison.",
+        "quote": "Contrastive pretraining of image-text foundation models, such as CLIP, demonstrated excellent zero-shot performance"
+      }
+    ],
+    "hypothesis:H1b": [
+      {
+        "id": "2207.10664",
+        "why": "Finds audiovisual fusion outperforms image-only or audio-only models on bird species; supports the unimodal comparison, not text anchoring or late fusion specifically.",
+        "quote": "Our findings show that performance of audiovisual fusion methods is better than using exclusively image or audio based methods for the task of video classification"
+      },
+      {
+        "id": "2410.03010",
+        "why": "States the general premise that combining multiple input sources enhances downstream performance; motivates, does not test the hypothesis.",
+        "quote": "Multimodal learning seeks to combine data from multiple input sources to enhance the performance of different downstream tasks"
+      }
+    ],
+    "hypothesis:H2": [
+      {
+        "id": "10.1109/TPAMI.2024.3476487",
+        "why": "Shows existing multimodal networks deteriorate significantly with absent modalities, the baseline degradation H2 predicts to shrink; generic tasks, not biodiversity.",
+        "quote": "we observe that the performance of several existing multimodal networks significantly deteriorates if one or multiple modalities are absent at test time"
+      },
+      {
+        "id": "2410.03010",
+        "why": "Reports that training with random modality masking improves robustness to missing modalities over existing methods; supports the mechanism, not biodiversity models.",
+        "quote": "Experiments demonstrate that our approach improves robustness to different missing modality scenarios"
+      },
+      {
+        "id": "2303.03369",
+        "why": "Reports improved performance under various missing-modality cases with missing-aware prompts; generic visual recognition evidence.",
+        "quote": "the effectiveness of our prompt learning framework that improves the performance under various missing-modality cases"
+      }
+    ],
+    "hypothesis:H3": [
+      {
+        "id": "10.1016/j.jfranklin.2023.11.038",
+        "why": "Tests relevance-derived hypotheses by systematically manipulating audio inputs, the perturbation logic H3 uses; does not compare cross-attention with unimodal attributions.",
+        "quote": "Based on the relevance scores obtained from LRP, hypotheses about the neural networks' feature selection are derived and subsequently tested through systematic manipulations of the input data"
+      },
+      {
+        "id": "10.1145/3583558",
+        "why": "Calls for objective, quantitative evaluation of explanations, supporting a perturbation-based fidelity test; does not test H3's comparison.",
+        "quote": "This survey also contributes to the call for objective, quantifiable evaluation methods"
+      }
+    ],
+    "hypothesis:H4": [
+      {
+        "id": "2311.17049",
+        "why": "Supports mobile deployment of image-text models with a strong latency-accuracy tradeoff; does not test explanation fidelity after compression.",
+        "quote": "MobileCLIP sets a new state-of-the-art latency-accuracy tradeoff for zero-shot classification and retrieval tasks on several datasets"
+      },
+      {
+        "id": "10.1111/2041-210x.70414",
+        "why": "Reviews edge-AI biodiversity systems across acoustic and vision sensing, supporting on-device deployment margins; does not test explanation fidelity after compression.",
+        "quote": "we analyse 82 studies published between 2017 and 2025 that use edge AI systems for biodiversity monitoring across acoustic"
+      },
+      {
+        "id": "10.3389/fcosc.2026.1837914",
+        "why": "States the computation, memory and energy constraints of edge wildlife monitoring that H4's margins encode; does not test explanation fidelity after compression.",
+        "quote": "enable real-time inference in remote environments, but introduce constraints related to computation, memory, and energy consumption"
+      }
+    ],
+    "equation:1": [
+      {
+        "id": "2308.04978",
+        "why": "Connects language and audio representations for species, the audio and text encoders of Eq. 1; the abstract does not state the normalization.",
+        "quote": "After training on this dataset to connect language and audio representations, our model can identify over a thousand species"
+      },
+      {
+        "id": "2411.00683",
+        "why": "Builds one embedding space shared by images, text and audio of species, as Eq. 1 maps all three to one space.",
+        "quote": "TaxaBind is a multimodal embedding space across six modalities: ground-level images of species, geographic location, satellite image, text, audio, and environmental features"
+      },
+      {
+        "id": "2311.17049",
+        "why": "Contrastive image-text encoders in a shared space, the image and text encoders of Eq. 1.",
+        "quote": "Contrastive pretraining of image-text foundation models, such as CLIP"
+      }
+    ],
+    "equation:2": [
+      {
+        "id": "2308.04978",
+        "why": "Contrastive language-audio pretraining for bioacoustics, the audio-to-text term of the loss in Eq. 2.",
+        "quote": "we propose BioLingual, a new model for bioacoustics based on contrastive language-audio pretraining"
+      },
+      {
+        "id": "2311.14517",
+        "why": "Names contrastive language-audio pretraining (CLAP) as the audio-text alignment objective Eq. 2 adapts.",
+        "quote": "Contrastive Language-Audio Pretraining (CLAP) became of crucial importance in the field of audio and speech processing"
+      },
+      {
+        "id": "2411.00683",
+        "why": "Uses species images as the binding modality, the image-anchored alternative that Eq. 2 replaces with a text anchor.",
+        "quote": "we leverage ground-level images of species as a binding modality"
+      }
+    ],
+    "equation:3": [
+      {
+        "id": "2410.03010",
+        "why": "Randomly masks modalities in training and estimates tokens for masked ones, close to Eq. 3's mask with learned null tokens.",
+        "quote": "We achieve this by randomly masking a subset of modalities during training and learning to project available input modalities to estimate the tokens for the masked modalities"
+      },
+      {
+        "id": "2303.03369",
+        "why": "Missing-aware prompts plugged into multimodal transformers, a learned substitute for an absent modality like Eq. 3's null tokens.",
+        "quote": "our modality-missing-aware prompts can be plugged into multimodal transformers to handle general missing-modality cases"
+      },
+      {
+        "id": "10.1109/TPAMI.2024.3476487",
+        "why": "Compensates missing modalities inside pretrained multimodal networks, the test-time setting where Eq. 3's mask follows the recorded modalities.",
+        "quote": "we exploit modulation of intermediate features to compensate for the missing modalities"
+      }
+    ],
+    "equation:4": [
+      {
+        "id": "2308.04978",
+        "why": "Zero-shot bioacoustic tasks and retrieval from natural text queries, the text-similarity prediction of Eq. 4.",
+        "quote": "complete bioacoustic tasks zero-shot, and retrieve animal vocalization recordings from natural text queries"
+      },
+      {
+        "id": "2411.07186",
+        "why": "Reports zero-shot classification of unseen species, the open species set of Eq. 4.",
+        "quote": "including zero-shot classification of unseen species"
+      },
+      {
+        "id": "2311.17049",
+        "why": "Zero-shot classification with image-text embeddings, the prediction rule Eq. 4 applies to the fused embedding.",
+        "quote": "MobileCLIP sets a new state-of-the-art latency-accuracy tradeoff for zero-shot classification"
+      }
+    ],
+    "equation:5": [
+      {
+        "id": "10.1016/j.ecoinf.2021.101236",
+        "why": "Finds domain-specific augmentation key for robustness to ambient noise and overlapping calls, the acoustic transformations in Eq. 5's expectation.",
+        "quote": "We found that domain-specific data augmentation is key to build models that are robust against high ambient noise levels and can cope with overlapping vocalizations"
+      },
+      {
+        "id": "2410.03010",
+        "why": "Random modality masking during training, the mask distribution in Eq. 5's expectation.",
+        "quote": "randomly masking a subset of modalities during training"
+      },
+      {
+        "id": "10.1111/2041-210x.70213",
+        "why": "Tuned data augmentation improves taxonomic coverage of a camera-trap classifier, supporting the visual transformations in Eq. 5.",
+        "quote": "Thanks to the carefully tuned data augmentation from iNaturalist"
+      }
+    ],
+    "equation:6": [
+      {
+        "id": "2103.15679",
+        "why": "Generic attention explainability for bi-modal and co-attention Transformers, the source of the gradient-weighted head-averaged relevance in Eq. 6.",
+        "quote": "we propose the first method to explain prediction by any Transformer-based architecture, including bi-modal Transformers and Transformers with co-attentions"
+      },
+      {
+        "id": "10.1016/j.jfranklin.2023.11.038",
+        "why": "Relevance propagation on spectrogram inputs, supporting relevance scores over audio time-frequency regions; a different method from Eq. 6.",
+        "quote": "We use the popular XAI technique Layer-wise Relevance Propagation (LRP) to identify relevant features"
+      }
+    ],
+    "equation:7": [
+      {
+        "id": "2103.15679",
+        "why": "Co-attention models require multiple attention maps considered in parallel, the reason Eq. 7 updates the cross-modal relevance with both self-attention relevances.",
+        "quote": "Transformers with co-attention require to consider multiple attention maps in parallel in order to highlight the information that is relevant to the prediction"
+      },
+      {
+        "id": "2603.12046",
+        "why": "Attributes predictions to audio versus visual modalities in audio-visual models, the cross-modal attribution goal of Eq. 7 via Shapley values instead.",
+        "quote": "We present Dr. SHAP-AV, a framework using Shapley values to analyze modality contributions in AVSR"
+      }
+    ],
+    "equation:8": [
+      {
+        "id": "2607.16980",
+        "why": "Compresses a cross-attention audio-visual network by knowledge distillation plus dynamic INT8 quantization, the KL term and INT8 step of Eq. 8; the abstract does not mention attention matching.",
+        "quote": "combining architectural model compression, knowledge distillation, and dynamic INT8 quantization"
+      },
+      {
+        "id": "2311.14517",
+        "why": "Distils a contrastive language-audio model into a small student with a derived distillation loss, supporting the distillation term of Eq. 8.",
+        "quote": "We derive an unimodal distillation loss from first principles"
+      },
+      {
+        "id": "2311.17049",
+        "why": "Transfers knowledge from strong CLIP encoders into efficient image-text models, supporting teacher-to-student transfer in Eq. 8.",
+        "quote": "leverages knowledge transfer from an image captioning model and an ensemble of strong CLIP encoders"
+      }
+    ]
+  }
+}

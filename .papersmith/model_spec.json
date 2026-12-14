@@ -1,0 +1,169 @@
+{
+ "title": "Text-Anchored Audio-Visual Species Identification for Reliable Offline Biodiversity Monitoring in Neotropical Ecosystems",
+ "target_journal": "",
+ "authors": "",
+ "trl": "Phase 4 complete (proposal r04)",
+ "executive_summary": "Neotropical biodiversity monitoring relies on unimodal models that lose accuracy under field conditions, fail when a modality is missing, cannot trace predictions to their evidence and are too heavy for offline phones. The proposal aligns audio and image in a latent space anchored on textual species descriptions, trains it for robustness to missing and degraded modalities, explains predictions with cross-attention relevance, and distills it into a faithful offline phone student.",
+ "novelty": {
+  "problem_statement": "Unreliable offline species identification from field audio and images in Neotropical biodiversity monitoring on mid- and low-end phones: accuracy drops under field conditions and predictions cannot be traced to the evidence behind them.",
+  "problem_tree": {
+   "central": {
+    "text": "Unreliable offline species identification from field audio and images in Neotropical biodiversity monitoring on mid- and low-end phones: accuracy drops under field conditions and predictions cannot be traced to the evidence behind them."
+   },
+   "causes": [
+    {
+     "id": "DC1",
+     "text": "Audio and image models deployed in Neotropical monitoring are trained and run in isolation, so a missing or degraded modality cannot be compensated by the other."
+    },
+    {
+     "id": "DC2",
+     "text": "Training data and augmentation under-represent field variability: anthropogenic noise, overlapping calls, vegetation occlusion, mimicry and extreme illumination."
+    },
+    {
+     "id": "DC3",
+     "text": "Accurate multimodal models exceed phone memory and latency budgets, and their compressed students are evaluated on accuracy alone, never on whether their explanations stay faithful."
+    }
+   ],
+   "effects": [
+    {
+     "id": "EF1",
+     "text": "Rare and degraded-signal species are misidentified or missed in field surveys.",
+     "caused_by": [
+      "DC1",
+      "DC2"
+     ]
+    },
+    {
+     "id": "EF2",
+     "text": "Field teams without connectivity fall back to manual identification or to unaudited model outputs.",
+     "caused_by": [
+      "DC3"
+     ]
+    }
+   ]
+  },
+  "pillars": [
+   {
+    "id": "C1",
+    "name": "Text-anchored latent space",
+    "badge": "Text anchor",
+    "color": "#38bdf8",
+    "summary": "Audio and image encoders aligned to a latent space anchored on textual species descriptions; text covers every described species, enabling zero-shot recognition of rare species.",
+    "details": "Audio and image encoders aligned to a latent space anchored on textual species descriptions; text covers every described species, enabling zero-shot recognition of rare species.",
+    "contribution": "contribution1"
+   },
+   {
+    "id": "C2",
+    "name": "Robustness through training",
+    "badge": "Robustness",
+    "color": "#a78bfa",
+    "summary": "Modality dropout, acoustic-noise augmentation and visual perturbations keep identification accurate with audio only, image only and under adverse field conditions.",
+    "details": "Modality dropout, acoustic-noise augmentation and visual perturbations keep identification accurate with audio only, image only and under adverse field conditions.",
+    "contribution": "contribution2"
+   },
+   {
+    "id": "C3",
+    "name": "Cross-attention relevance",
+    "badge": "Interpretability",
+    "color": "#f59e0b",
+    "summary": "Cross-attention relevance maps attribute each prediction to spectrogram time-frequency regions and image patches.",
+    "details": "Cross-attention relevance maps attribute each prediction to spectrogram time-frequency regions and image patches.",
+    "contribution": "contribution3"
+   },
+   {
+    "id": "C4",
+    "name": "Faithful mobile student",
+    "badge": "Low-power",
+    "color": "#34d399",
+    "summary": "Distilled and quantized offline phone student evaluated on accuracy and explanation fidelity against the full model.",
+    "details": "Distilled and quantized offline phone student evaluated on accuracy and explanation fidelity against the full model.",
+    "contribution": "contribution4"
+   }
+  ],
+  "hypotheses": [
+   {
+    "id": "H1a",
+    "statement": "On species withheld from training, text-anchored alignment yields higher zero-shot identification accuracy than image-anchored alignment.",
+    "pillars": [
+     "C1"
+    ],
+    "experiments": [],
+    "title": "Zero-shot advantage of the text anchor",
+    "status": "Proposed (r02); untested",
+    "evidence": "No experiment yet; to be tested by the protocol of /experimental-deliberation."
+   },
+   {
+    "id": "H1b",
+    "statement": "With both modalities available, the text-anchored model matches or exceeds unimodal and late-fusion baselines in species-identification accuracy.",
+    "pillars": [
+     "C1"
+    ],
+    "experiments": [],
+    "title": "Accuracy with both modalities",
+    "status": "Proposed (r02); untested",
+    "evidence": "No experiment yet; to be tested by the protocol of /experimental-deliberation."
+   },
+   {
+    "id": "H2",
+    "statement": "When one modality is missing or degraded, the model's accuracy drop is smaller than that of existing multimodal biodiversity models under the same conditions.",
+    "pillars": [
+     "C2"
+    ],
+    "experiments": [],
+    "title": "Smaller degradation under missing or degraded modalities",
+    "status": "Proposed (r02); untested",
+    "evidence": "No experiment yet; to be tested by the protocol of /experimental-deliberation."
+   },
+   {
+    "id": "H3",
+    "statement": "Cross-attention relevance maps are more faithful than unimodal post-hoc attributions: removing the most relevant spectrogram time-frequency regions and image patches lowers prediction confidence more.",
+    "pillars": [
+     "C3"
+    ],
+    "experiments": [],
+    "title": "Faithfulness of cross-attention relevance",
+    "status": "Proposed (r02); untested",
+    "evidence": "No experiment yet; to be tested by the protocol of /experimental-deliberation."
+   },
+   {
+    "id": "H4",
+    "statement": "The distilled and quantized student stays within accuracy-loss, explanation-fidelity-loss, latency and memory margins declared in the experimental protocol for a mid- or low-end phone.",
+    "pillars": [
+     "C4"
+    ],
+    "experiments": [],
+    "title": "Faithful mobile student within declared margins",
+    "status": "Proposed (r02); untested",
+    "evidence": "No experiment yet; to be tested by the protocol of /experimental-deliberation."
+   }
+  ],
+  "source_revision": "r04"
+ },
+ "contribution_type": {
+  "type": "Use-Inspired",
+  "why": "The use sets the problem and the success bar: 'Unreliable offline species identification ... in Neotropical biodiversity monitoring on mid- and low-end phones', and H4 is judged on 'latency and memory margins ... for a mid- or low-end phone'. The method recombines existing tools to fit that use: a text-anchored contrastive loss (Eq. 2), null-token modality dropout (Eq. 3), Chefer relevance (Eq. 6-7) and KD plus INT8 (Eq. 8). That makes it Use-Inspired rather than General.",
+  "affinity": {
+   "Use-Inspired": {
+    "score": 82,
+    "why": "The problem, EF1/EF2 and H4 come from Neotropical field teams working offline on low-end phones, and the design (missing-modality training, an on-device student, traceable outputs) follows that use. Still owed: a named Neotropical paired dataset and a non-ML comparator."
+   },
+   "General": {
+    "score": 60,
+    "why": "H1a (text vs image anchor), H2 and H3 could stand as general multimodal-learning claims. But each is tested only in the biodiversity setting, and the pool already holds the components (TaxaBind, MMP, Chefer et al.)."
+   },
+   "Concept & Feasibility": {
+    "score": 40,
+    "why": "H4 is a feasibility claim (a faithful phone student). But this type needs an idea that changes how a problem is approached, and four pillars combining known tools, with margins not yet declared, are unlikely to reach strong support at that bar."
+   },
+   "Theory": {
+    "score": 5,
+    "why": "Eq. 1-8 define embeddings, losses, fusion and relevance. No theorem, bound or proof is stated, and no hypothesis is a formal claim."
+   },
+   "Negative Results": {
+    "score": 3,
+    "why": "All five hypotheses predict an advantage or a margin; none predicts a failure. This type would fit only if H1a or H4 failed and a deeper analysis explained why."
+   }
+  }
+ },
+ "contribution_type_revision": "r04"
+}
